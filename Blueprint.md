@@ -142,3 +142,27 @@ The deployment can be deleted with the `delete` subcommand:
     $ vca dep delete --deployment hellowdep
     
     successfully deleted deployment 'hellowdep'
+### Manage Events
+------------------------------------------------
+	$ vca events --help
+
+	Usage: vca events [OPTIONS] EXECUTION
+
+  	Operations with Events
+
+	Options:
+  	-f, --from <from_event>  From event
+  	-s, --size <batch_size>  Size batch of events
+  	-l, --show-logs          Show logs for event
+  	-h, --help               Show this message and exit.
+
+Select the workflow execution id and use the `events` command to display events for any execution:
+
+ 	vca events 9eff5d46-2ae9-4203-879f-cbd3aa563c0d --from 10 --size 2 --show-logs
+
+	Status:
+	| event_type     | timestamp                    | @timestamp               |   message_code |   @version |   context                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | message                                                                         | type           |
+	|----------------+------------------------------+--------------------------+----------------+------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------+----------------|
+	| workflow_stage | 2015-06-17 16:15:18.504+0000 | 2015-06-17T16:15:18.505Z |                |          1 | {u'deployment_id': u'95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow1', u'workflow_id': u'create_deployment_environment', u'execution_id': u'9eff5d46-2ae9-4203-879f-cbd3aa563c0d', u'blueprint_id': u'95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow'}                                                                                                                                                                                                                                                                    | {u'text': u'Installing deployment operations plugins', u'arguments': None}      | cloudify_event |
+	| sending_task   | 2015-06-17 16:15:18.592+0000 | 2015-06-17T16:15:18.594Z |                |          1 | {u'deployment_id': u'95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow1', u'operation': None, u'task_id': u'6cca2ddb-5361-453e-815b-ddeaa3f2c8f8', u'plugin': None, u'blueprint_id': u'95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow', u'task_target': u'95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow1', u'workflow_id': u'create_deployment_environment', u'task_name': u'plugin_installer.tasks.install', u'task_current_retries': 0, u'task_total_retries': -1, u'execution_id': u'9eff5d46-2ae9-4203-879f-cbd3aa563c0d'} | {u'text': u"Sending task 'plugin_installer.tasks.install'", u'arguments': None} | cloudify_event |
+	Total events: 31
