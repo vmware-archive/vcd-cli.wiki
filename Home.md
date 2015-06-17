@@ -1,6 +1,6 @@
 Welcome to **vca-cli**, the Command Line Interface for VMware vCloud.
 
-This wiki is describes how to manage vCloud with `vca-cli` in the following sections:
+This wiki is describes how to manage **VMware vCloud** with `vca-cli` in the following sections:
 
 - [compute service](Compute).
 - [networking resources](Networking).
