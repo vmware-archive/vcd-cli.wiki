@@ -1,6 +1,8 @@
 vCloud Air Blueprint Management with vca-cli
 --------------------------------------------
 
+*This is currently under development*
+
 This section describes the blueprint service operations available through **vca-cli**
 
 ###Manage Blueprints
