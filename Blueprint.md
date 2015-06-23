@@ -7,9 +7,9 @@ This section describes the blueprint service operations available through **vca-
 
 ###Manage Blueprints
 
-    $ vca bp --help
+    $ vca blueprint --help
     
-    Usage: vca bp [OPTIONS] [list | info | upload | delete]
+    Usage: vca blueprint [OPTIONS] [list | info | upload | delete]
     
     Operations with Blueprints
     
@@ -23,7 +23,7 @@ This section describes the blueprint service operations available through **vca-
 
 Command for listing all uploaded blueprints:
 
-    $ vca bp list
+    $ vca blueprint list
     
     no blueprints found
 
@@ -31,7 +31,7 @@ Command for listing all uploaded blueprints:
 
 A blueprint can be uploaded by specifying the location of the blueprint. 
 
-    $ vca bp upload --blueprint hellow --file ~/vca/tosca-blueprints/helloworld/blueprint.yaml
+    $ vca blueprint upload --blueprint hellow --file ~/vca/tosca-blueprints/helloworld/blueprint.yaml
     
     successfully uploaded blueprint '95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellow'
 
@@ -39,7 +39,7 @@ A blueprint can be uploaded by specifying the location of the blueprint.
 
 A blueprint can be deleted as follow:
 
-    $ vca bp delete --blueprint hellow
+    $ vca blueprint delete --blueprint hellow
     
     successfully deleted blueprint 'hellow'
 
