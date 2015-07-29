@@ -45,10 +45,9 @@ A blueprint can be deleted as follow:
 
 ### Manage Deployments
 
-    $ vca dep --help
+    $ vca deployment --help
     
-    Usage: vca dep [OPTIONS] [list | info | create | delete | execute | cancel]
-    
+    Usage: vca deployment [OPTIONS] [list | info | create | delete | execute | cancel]
     Operations with Deployments
     
     Options:
