@@ -64,13 +64,13 @@ A blueprint can be deleted as follow:
 
 To create a deployment for a blueprint, use the command shown in the example:
 
-    $ vca dep create --blueprint hellow --deployment hellowdep --file ~/vca/tosca-blueprints/helloworld/my-input-values.yaml
+    $ vca deployment create --blueprint hellow --deployment hellowdep --file ~/vca/tosca-blueprints/helloworld/my-input-values.yaml
     
     successfully created deployment 'hellowdep'
 
 To list all the deployments, use `list` command
 
-    $ vca dep list
+    $ vca deployment list
     
     deployments:
     | Blueprint Id   | Deployment Id   | Created             |
