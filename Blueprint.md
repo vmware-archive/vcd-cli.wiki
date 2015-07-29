@@ -92,7 +92,7 @@ The `info` subcommand can be used to display detailed information:
 
 Install the workflow, as per the example shown below:
 
-    $ vca dep execute --deployment hellowdep --workflow install --show-events
+    $ vca deployment execute --deployment hellowdep --workflow install --show-events
     
     Workflow execution 'f4265ee5-2988-4ee7-91d9-42129c84995a' for deployment '95e04439-7dcc-42e3-90ec-36ef2e4b0757_hellowdep'
     | Workflow   | Created             | Status   | Message   |
@@ -128,7 +128,7 @@ Install the workflow, as per the example shown below:
 
 To tear down the application, execute the `uninstall` workflow of the deployment:
 
-    $ vca dep execute --deployment hellowdep --workflow uninstall --show-events
+    $ vca deployment execute --deployment hellowdep --workflow uninstall --show-events
     
     | Workflow   | Created             | Status   | Message   |
     |------------+---------------------+----------+-----------|
@@ -138,7 +138,7 @@ To tear down the application, execute the `uninstall` workflow of the deployment
 
 The deployment can be deleted with the `delete` subcommand:
 
-    $ vca dep delete --deployment hellowdep
+    $ vca deployment delete --deployment hellowdep
     
     successfully deleted deployment 'hellowdep'
 
