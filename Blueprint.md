@@ -79,7 +79,7 @@ To list all the deployments, use `list` command
 
 The `info` subcommand can be used to display detailed information:
 
-    $ vca dep info --deployment hellowdep
+    $ vca deployment info --deployment hellowdep
     
     Deployment information:
     | Blueprint Id   | Deployment Id   | Created             | Workflows                                          |
