@@ -99,7 +99,7 @@ Install the workflow, as per the example shown below:
     |------------+---------------------+----------+-----------|
     | install    | 2015-06-15 18:40:22 | pending  |           |
 
-    $ vca dep info --deployment hellowdep
+    $ vca deployment info --deployment hellowdep
     
     Deployment information:
     | Blueprint Id   | Deployment Id   | Created             | Workflows                                          |
