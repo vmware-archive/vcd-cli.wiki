@@ -146,9 +146,9 @@ The deployment can be deleted with the `delete` subcommand:
 
 It is possible to display the events generated during the execution of a deployment workflow. The `events` command provides that functionality:
 
-    $ vca events --help
+    $ vca event --help
     
-    Usage: vca events [OPTIONS] EXECUTION
+    Usage: vca event [OPTIONS] EXECUTION
     
     Operations with Events
     
@@ -160,7 +160,7 @@ It is possible to display the events generated during the execution of a deploym
 
 Select the workflow execution id and use the `events` command to display events for any execution:
 
-    $ vca events 9eff5d46-2ae9-4203-879f-cbd3aa563c0d --from 10 --size 2 --show-logs
+    $ vca event 9eff5d46-2ae9-4203-879f-cbd3aa563c0d --from 10 --size 2 --show-logs
     
     Status:
     | event_type     | timestamp                    | @timestamp               |   message_code |   @version |   context                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | message                                                                         | type           |
