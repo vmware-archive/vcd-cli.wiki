@@ -1,5 +1,17 @@
 **vca-cli** release notes
 
+version 16
+------------------------
+
+- added firewall rules management
+
+
+version 13
+------------------------
+
+- blueprint validation
+- changed default host (vca.vmware.com)
+
 version 12
 ----------
 

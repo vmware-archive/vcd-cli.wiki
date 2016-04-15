@@ -220,11 +220,31 @@ To delete a pool of IP addresses previously reserved, use the `delete` subcomman
 Firewall Service
 ----------------
 
-The `firewall` command allows to enable and disable the firewall service on the edge gateway.
+The `firewall` command allows to enable and disable the firewall service on the edge gateway and configure firewall rules.
 
 The command `vca firewall enable` enables the functionality and `vca firewall disable` disables it.
 
-Support for adding and removing firewall rules will be added in a future version.
+Below are some usage examples.
+
+List edge gateway firewall rules:
+
+    $ vca firewall
+
+Add edge gateway firewall rule:
+
+    $ vca firewall add --protocol tcp --dest-port 123 --dest-ip any --source-port 456 --source-ip any --description 'My awesome rule'
+
+Delete edge gateway firewall rule:
+
+    $ vca firewall delete --protocol tcp --dest-port 123 --dest-ip any --source-port 456 --source-ip any
+
+Add edge gateway firewall rules from file:
+
+    $ vca firewall add --file fwrules.yaml
+
+Delete edge gateway firewall rules from file:
+
+    $ vca firewall delete --file fwrules.yaml
 
 
 NAT Service
