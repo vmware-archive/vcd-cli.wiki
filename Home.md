@@ -5,7 +5,7 @@ This wiki is describes how to manage **VMware vCloud** with `vca-cli` in the fol
 - [Installation](Installation)
 - [Compute Services](Compute)
 - [Networking Resources](Networking)
-- [Container Service Extension](CSE)
+- [Container Service Extension](Container-Service-Extension)
 - [release notes](ReleaseNotes)
 
 See the [documentation](http://vca-cli.readthedocs.org) for a detailed description of each command.
