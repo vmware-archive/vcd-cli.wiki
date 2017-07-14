@@ -1,4 +1,4 @@
-**vca-cli** release notes
+  **vca-cli** release notes
 
 version 16
 ------------------------
