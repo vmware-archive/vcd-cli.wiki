@@ -1,6 +1,3 @@
-Login
-=
-
 Login as a tenant in a organization:
 
 ``` shell

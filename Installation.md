@@ -1,8 +1,4 @@
-Installation
-============
-
 `vca-cli` requires Python.
-
 
 Ubuntu:
 -------

@@ -1,6 +1,3 @@
-Container Service Extension
-=
-
 Create a Kubernetes cluster of 4 nodes:
 
 ``` shell

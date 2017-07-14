@@ -1,6 +1,3 @@
-vCloud Air Network Management with vca-cli
-------------------------------------------
-
 This section describes the network operations available through **vca-cli**
 
 
@@ -25,7 +22,7 @@ Network Configuration Overview
 The `org` command provides the list of networks defined in the organization:
 
     $ vca org info
-    
+
     Details for org 'M735816878-4430':
     | Type       | Name                                 |
     |------------+--------------------------------------|
@@ -41,7 +38,7 @@ The `org` command provides the list of networks defined in the organization:
 The `vdc` command lists the networks available in the virtual data center and the edge gateways (usually one), with a summary of the configuration:
 
     $ vca vdc info
-    
+
     Virtual Data Center 'M735816878-4430' for 'default' profile; details:
     | Type         | Name                             |
     |--------------+----------------------------------|
@@ -72,7 +69,7 @@ Working with Networks
 The `network` command lists the networks in the virtual data center:
 
     $ vca network
-    
+
     Networks available in Virtual Data Center 'M735816878-4430':
     | Name                             | Mode      | Gateway       | Netmask       | POOL IP Range                 |
     |----------------------------------+-----------+---------------+---------------+-------------------------------|
@@ -86,7 +83,7 @@ To add a new network, use `vca network create` as shown in the example:
           --gateway-ip 192.168.120.1 --netmask 255.255.255.0 \
           --dns1 192.168.120.1 --dns2 8.8.8.8 \
           --pool 192.168.120.2-192.168.120.100
-          
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 12:55:46 | 0 mins 34 secs | success  |
@@ -96,7 +93,7 @@ The `--pool` option allows to define the range of IP addresses to be used for th
 To delete an existing network, use `vca network delete`. Here is an example:
 
     $ vca network delete --network routed-120
-    
+
     | Start Time          | Duration      | Status   |
     |---------------------+---------------+----------|
     | 2015-03-11 12:59:21 | 1 mins 1 secs | success  |
@@ -108,7 +105,7 @@ Edge Gateway
 Each virtual data center has an edge gateway with several services available. The `gateway` command provides an overview of the current configuration of the edge gateway:
 
     $ vca gateway
-    
+
     Edge Gateways:
     | Name            | External IPs                 | DHCP   | Firewall   | NAT   | VPN   | Routed Networks                                    | Syslog   | Uplinks   |
     |-----------------+------------------------------+--------+------------+-------+-------+----------------------------------------------------+----------+-----------|
@@ -117,7 +114,7 @@ Each virtual data center has an edge gateway with several services available. Th
 The `info` subcommand can be used to display detailed information:
 
     $ vca gateway info --gateway M735816878-4430
-    
+
     Gateway 'M735816878-4430' details:
     | Property         | Value                        |
     |------------------+------------------------------|
@@ -137,7 +134,7 @@ Public IP Addresses
 In vCloud Air On Demand, it is possible to allocate and deallocate public IP addresses. As an example, the following gateway doesn't have a public IP address allocated:
 
     $ vca gateway
-    
+
     Edge Gateways:
     | Name    | External IPs   | DHCP   | Firewall   | NAT   | VPN   | Routed Networks        | Syslog   | Uplinks     |
     |---------+----------------+--------+------------+-------+-------+------------------------+----------+-------------|
@@ -146,7 +143,7 @@ In vCloud Air On Demand, it is possible to allocate and deallocate public IP add
 The `add-ip` subcommand allocates a public IP address and makes it available to the gateway:
 
     $ vca gateway add-ip
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-20 17:24:44 | 0 mins 46 secs | success  |
@@ -154,7 +151,7 @@ The `add-ip` subcommand allocates a public IP address and makes it available to 
 The gateway has now an external IP:
 
     $ vca gateway
-    
+
     Edge Gateways:
     | Name    | External IPs   | DHCP   | Firewall   | NAT   | VPN   | Routed Networks        | Syslog   | Uplinks     |
     |---------+----------------+--------+------------+-------+-------+------------------------+----------+-------------|
@@ -165,7 +162,7 @@ More than one IP address can be allocated to a gateway using the same subcommand
 When the public IP address is no longer needed, it can be deallocated from the gateway:
 
     $ vca gateway del-ip --ip 107.189.93.162
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-20 17:26:01 | 0 mins 19 secs | success  |
@@ -178,7 +175,7 @@ The edge gateway provides a DHCP service that can be operated with the `dhcp` co
 With no parameters, the `dhcp` command shows the status of the DCHP service:
 
     $ vca dhcp
-    
+
     DHCP Service
     | Network            | IP Range From   | To              | Enabled   |   Default lease |   Max Lease |
     |--------------------+-----------------+-----------------+-----------+-----------------+-------------|
@@ -188,13 +185,13 @@ With no parameters, the `dhcp` command shows the status of the DCHP service:
 The DHCP service can be enabled or disabled through the `dhcp` command:
 
     $ vca dhcp enable
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-26 10:01:11 | 0 mins 45 secs | success  |
-    
+
     $ vca dhcp disable
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-26 10:03:31 | 0 mins 49 secs | success  |
@@ -203,7 +200,7 @@ The `dhcp` command also allows to configure DHCP to serve IP addresses (from a p
 
     $ vca dhcp add --network default-routed-network \
                    --pool 192.168.109.101-192.168.109.200
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-26 10:15:21 | 0 mins 38 secs | success  |
@@ -211,7 +208,7 @@ The `dhcp` command also allows to configure DHCP to serve IP addresses (from a p
 To delete a pool of IP addresses previously reserved, use the `delete` subcommand. Note that this operation will delete any DHCP pool defined in the specified network, but won't delete pools defined in other networks:
 
     $ vca dhcp delete --network default-routed-network
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-05-26 10:20:14 | 0 mins 40 secs | success  |
@@ -255,19 +252,19 @@ The `nat` command allows to define DNAT and SNAT rules in the NAT service on the
 The command `vca nat` lists the rules currently defined.
 
     $ vca nat
-    
+
     NAT rules
     |   Rule Id | Enabled   | Type   | Original IP      | Original Port   | Translated IP   | Translated Port   | Protocol   | Applied On   |
     |-----------+-----------+--------+------------------+-----------------+-----------------+-------------------+------------+--------------|
     |     65538 | True      | SNAT   | 192.168.110.122  | any             | 23.92.225.247   | any               | any        | d2p3-ext     |
     |     65539 | True      | DNAT   | 23.92.225.247    | any             | 192.168.110.122 | any               | any        | d2p3-ext     |
 
-Individual NAT rules can be added or removed as shown in the examples below. 
+Individual NAT rules can be added or removed as shown in the examples below.
 
 The following example shows how to configure a SNAT rule to map all the source internal IP addresses to the external IP address:
 
     $ vca nat add --type SNAT --original-ip 192.168.110.0/24 --original-port any --translated-ip 23.92.225.247 --translated-port any --protocol any
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 13:49:49 | 0 mins 43 secs | success  |
@@ -275,7 +272,7 @@ The following example shows how to configure a SNAT rule to map all the source i
 This example configures a DNAT rule to allow ssh access to an internal VM:
 
     $ vca nat add --type DNAT --original-ip 23.92.225.247 --original-port 22 --translated-ip 192.168.110.2 --translated-port 22 --protocol tcp
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 13:54:49 | 0 mins 23 secs | success  |
@@ -283,14 +280,14 @@ This example configures a DNAT rule to allow ssh access to an internal VM:
 It is possible to delete all NAT rules in one command:
 
     $ vca nat delete --all
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 13:46:19 | 0 mins 54 secs | success  |
-    
-    
+
+
     $ vca nat
-    
+
     No NAT rules found in this gateway
 
 The `nat` command allows to provide a file with the all the NAT rules defined in YAML syntax. The rules will be configued on the NAT service in one call:
@@ -299,37 +296,37 @@ The `nat` command allows to provide a file with the all the NAT rules defined in
 
 Below is a sample YAML file that can be used as a template to specify NAT rules:
 
-    
+
     - NAT_rules:
-    
+
         - type: SNAT
           original_ip: 192.168.109.0/24
           original_port: any
           translated_ip: 107.189.93.162
           translated_port: any
           protocol: any
-          
+
         - type: DNAT
           original_ip: 107.189.93.162
           original_port: 22
           translated_ip: 192.168.109.2
           translated_port: 22
           protocol: tcp
-          
+
         - type: DNAT
           original_ip: 107.189.93.162
           original_port: 80
           translated_ip: 192.168.109.2
           translated_port: 80
           protocol: tcp
-          
+
         - type: DNAT
           original_ip: 107.189.93.162
           original_port: 322
           translated_ip: 192.168.109.3
           translated_port: 22
           protocol: tcp
-          
+
         - type: DNAT
           original_ip: 107.189.93.162
           original_port: 422
@@ -343,7 +340,7 @@ VPN Service
 The edge gateway also includes a VPN service that allows IPsec VPN tunnels between data centers. The `vpn` command provides access to this service. `vpn` without arguments provides an overview of the current configuration of the VPN service:
 
     $ vca vpn
-    
+
     VPN Service
     | Gateway         | Enabled   |
     |-----------------+-----------|
@@ -357,12 +354,12 @@ The edge gateway also includes a VPN service that allows IPsec VPN tunnels betwe
     |----------+---------------+--------------------+----------------+------------------+-----------+---------------|
     | vpn1     | 23.92.225.247 | blueprints-network | 192.240.158.81 | 192.168.250.0/24 | Yes       | Yes           |
 
-The first operation to enable the VPN service is to define a local endpoint using the name of the uplink network and one of the public IP addresses. See the `vca gateway` command to obtain this information. 
+The first operation to enable the VPN service is to define a local endpoint using the name of the uplink network and one of the public IP addresses. See the `vca gateway` command to obtain this information.
 
 Here is an example of configuring a VPN endpoint:
 
     $ vca vpn add-endpoint --network d2p3-ext --public-ip 23.92.225.247
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 14:29:18 | 0 mins 43 secs | success  |
@@ -373,7 +370,7 @@ On Site-A we create a VPN tunnel with the following command:
 
     $ vca vpn add-tunnel --tunnel vpn1 --local-ip 23.92.225.247 --local-network blueprints-network \
           --peer-ip 107.189.77.247 --peer-network 192.168.115.0/24 --secret 123456789012345678901234567890Ab
-          
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 15:09:18 | 0 mins 43 secs | success  |    
@@ -381,7 +378,7 @@ On Site-A we create a VPN tunnel with the following command:
 The tunnel should be enabled but not yet operational:
 
     $ vca vpn
-    
+
     VPN Service
     | Gateway         | Enabled   |
     |-----------------+-----------|
@@ -401,7 +398,7 @@ On Site-B we create a VPN tunnel with the parameters shown below:
 
     $ vca vpn add-tunnel --tunnel vpn1 --local-ip 107.189.77.247 --local-network routed-116 \
           --peer-ip 23.92.225.247 --peer-network 192.168.110.0/24 --secret 123456789012345678901234567890Ab
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 15:16:07 | 0 mins 21 secs | success  |
@@ -409,7 +406,7 @@ On Site-B we create a VPN tunnel with the parameters shown below:
 After a few minutes, the tunnel will be operational and ready to use:
 
     $ vca vpn
-    
+
     VPN Service
     | Gateway   | Enabled   |
     |-----------+-----------|
@@ -434,7 +431,7 @@ And on the peer side:
 The result, as shown on Site-A:
 
     $ vca vpn
-    
+
     VPN Service
     | Gateway   | Enabled   |
     |-----------+-----------|
@@ -451,19 +448,19 @@ The result, as shown on Site-A:
 Endpoints, tunnels and networks can be deleted, as shown in these examples:
 
     $ vca vpn del-network --tunnel vpn1 --local-network routed-116
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 14:20:22 | 0 mins 25 secs | success  |
-    
+
     $ vca vpn del-tunnel --tunnel vpn1
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 14:22:22 | 0 mins 46 secs | success  |
-    
+
     $ vca vpn del-endpoint --network d2p3-ext --public-ip 23.92.225.247
-    
+
     | Start Time          | Duration       | Status   |
     |---------------------+----------------+----------|
     | 2015-03-11 14:26:19 | 0 mins 43 secs | success  |
@@ -474,13 +471,13 @@ Monitoring Edge Gateway Logs
 The edge gateway can be configured to send log events to a server for analysis, with a simple option of the `gateway` command. Here is an example:
 
     $ vca gateway set-syslog --gateway gateway --ip 192.168.109.2
-    
+
     | Start Time          | Duration      | Status   |
     |---------------------+---------------+----------|
     | 2015-02-12 21:58:38 | 0 mins 8 secs | success  |
-    
+
     $ vca gateway
-    
+
     Edge Gateways:
     | Name    | External IPs       | DHCP Service   | Firewall Service   | NAT Service   | Internal Networks          | Syslog        |
     |---------+--------------------+----------------+--------------------+---------------+----------------------------+---------------|
