@@ -80,6 +80,8 @@ And to upgrade a pre-release:
     $ pip install vca-cli --pre --upgrade
 ```
 
+Installation from the current development version in GitHub:
+
 ``` shell
     $ pip install --user git+https://github.com/vmware/vca-cli.git
 ```
