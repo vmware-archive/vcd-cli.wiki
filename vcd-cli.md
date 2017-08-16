@@ -57,7 +57,7 @@ vcd
   ├─ vapp
   │    ├─ info
   │    └─ list
-  ├─ vcd
+  ├─ vdc
   │    ├─ info
   │    ├─ list
   │    └─ use
