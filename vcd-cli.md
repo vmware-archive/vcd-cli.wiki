@@ -25,6 +25,11 @@ Environment variables:
 List of commands:
 ```
 vcd
+  ├─ catalog
+  │    ├─ create
+  │    ├─ delete
+  │    ├─ info
+  │    └─ list
   ├─ cluster
   │    ├─ create
   │    ├─ delete
