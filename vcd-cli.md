@@ -19,3 +19,47 @@ $ vcd login vcd.vmware.com System administrator --password 'pa$$w0rd'
 Environment variables:
 
 - `VCD_PASSWORD` login password
+
+---
+
+List of commands:
+```
+vcd
+  ├─ cluster
+  │    ├─ create
+  │    ├─ delete
+  │    └─ list
+  ├─ help
+  ├─ info
+  ├─ login
+  ├─ logout
+  ├─ org
+  │    ├─ info
+  │    ├─ list
+  │    └─ use
+  ├─ profile
+  ├─ search
+  ├─ system
+  │    ├─ amqp
+  │    │    ├─ info
+  │    │    ├─ set
+  │    │    ├─ test
+  │    ├─ extension
+  │    │    ├─ info
+  │    │    ├─ list
+  │    │    ├─ register
+  │    │    └─ unregister
+  ├─ task
+  │    ├─ info
+  │    ├─ list
+  │    ├─ update
+  │    └─ wait
+  ├─ vapp
+  │    ├─ info
+  │    └─ list
+  ├─ vcd
+  │    ├─ info
+  │    ├─ list
+  │    └─ use
+  └ version
+```
