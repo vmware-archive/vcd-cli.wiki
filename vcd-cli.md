@@ -44,11 +44,11 @@ vcd
   │    │    ├─ info
   │    │    ├─ set
   │    │    ├─ test
-  │    ├─ extension
-  │    │    ├─ info
-  │    │    ├─ list
-  │    │    ├─ register
-  │    │    └─ unregister
+  │    └─ extension
+  │         ├─ info
+  │         ├─ list
+  │         ├─ register
+  │         └─ unregister
   ├─ task
   │    ├─ info
   │    ├─ list
