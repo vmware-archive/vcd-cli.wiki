@@ -22,14 +22,18 @@ Environment variables:
 
 ---
 
-List of commands:
+Commands:
 ```
 vcd
   ├─ catalog
   │    ├─ create
   │    ├─ delete
+  │    ├─ delete-item
+  │    ├─ download
   │    ├─ info
-  │    └─ list
+  │    ├─ list
+  │    ├─ list-items
+  │    └─ upload
   ├─ cluster
   │    ├─ create
   │    ├─ delete
@@ -49,17 +53,20 @@ vcd
   │    │    ├─ info
   │    │    ├─ set
   │    │    ├─ test
-  │    └─ extension
-  │         ├─ info
-  │         ├─ list
-  │         ├─ register
-  │         └─ unregister
+  │    ├─ extension
+  │    │    ├─ info
+  │    │    ├─ list
+  │    │    ├─ register
+  │    │    └─ unregister
+  │    └─ info
   ├─ task
   │    ├─ info
   │    ├─ list
   │    ├─ update
   │    └─ wait
   ├─ vapp
+  │    ├─ create
+  │    ├─ delete
   │    ├─ info
   │    └─ list
   ├─ vdc
