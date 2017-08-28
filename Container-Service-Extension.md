@@ -22,7 +22,7 @@ IP master       name      nodes  vdc
 10.150.221.206  c2            2  vdc2
 ```
 
-Use the cluster:
+Using the cluster:
 
 ```shell
 # retrieve cluster config
