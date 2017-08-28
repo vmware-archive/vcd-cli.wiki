@@ -1,4 +1,4 @@
-Create a Kubernetes cluster of 4 nodes:
+Create a Kubernetes cluster with 4 nodes:
 
 ``` shell
 $ vcd cluster create c1 --nodes 4
