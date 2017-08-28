@@ -73,5 +73,9 @@ vcd
   │    ├─ info
   │    ├─ list
   │    └─ use
+  ├─ vm
+  │    ├─ list
+  │    ├─ run
+  │    └─ upload
   └ version
 ```
