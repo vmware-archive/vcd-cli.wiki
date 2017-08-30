@@ -28,13 +28,14 @@ vcd
   ├─ catalog
   │    ├─ create
   │    ├─ delete
-  │    ├─ delete-item
   │    ├─ download
   │    ├─ info
   │    ├─ list
-  │    ├─ list-items
+  │    ├─ share
+  │    ├─ unshare
   │    └─ upload
   ├─ cluster
+  │    ├─ config
   │    ├─ create
   │    ├─ delete
   │    └─ list
@@ -52,7 +53,7 @@ vcd
   │    ├─ amqp
   │    │    ├─ info
   │    │    ├─ set
-  │    │    ├─ test
+  │    │    └─ test
   │    ├─ extension
   │    │    ├─ info
   │    │    ├─ list
@@ -68,12 +69,15 @@ vcd
   │    ├─ create
   │    ├─ delete
   │    ├─ info
-  │    └─ list
+  │    ├─ list
+  │    └─ update-lease
   ├─ vdc
   │    ├─ info
   │    ├─ list
   │    └─ use
   ├─ vm
+  │    ├─ download
+  │    ├─ info
   │    ├─ list
   │    ├─ run
   │    └─ upload
