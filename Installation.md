@@ -1,4 +1,4 @@
-`vca-cli` requires Python.
+`vcd-cli` requires Python 3.
 
 Ubuntu:
 -------
