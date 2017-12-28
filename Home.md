@@ -5,6 +5,5 @@ This wiki is describes how to manage **VMware vCloud Director** with `vcd-cli` i
 - [Installation](Installation)
 - [Compute Services](Compute)
 - [Networking Resources](Networking)
-- [Container Service Extension](Container-Service-Extension)
 
 See the [documentation](https://vmware.github.io/vcd-cli) for a detailed description of each command.
